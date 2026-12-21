@@ -135,6 +135,21 @@ func end_run(result: Dictionary = {}) -> void:
 		save_service.save()
 
 
+## Saves the current run and puts it away without ending it (no run_ended, no rewards),
+## for "save and quit". Continue it later with resume_run().
+func suspend_run() -> Error:
+	if run == null:
+		return ERR_DOES_NOT_EXIST
+	var err := save_service.save()
+	_saved_run = _save_run()
+	run.dispose()
+	run = null
+	current_choices.clear()
+	_pending_drafts = 0
+	_set_state(State.IDLE)
+	return err
+
+
 func _on_leveled_up(_new_level: int) -> void:
 	_pending_drafts += 1
 	if state != State.DRAFTING:

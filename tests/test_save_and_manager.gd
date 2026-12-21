@@ -162,3 +162,20 @@ func test_advance_draft_skips_without_taking() -> void:
 	rm.advance_draft()
 	assert_eq(rm.state, RFRunManager.State.ACTIVE)
 	assert_true(rm.run.stacks.is_empty())
+
+
+func test_suspend_and_resume() -> void:
+	var ups := []
+	for i in 4:
+		ups.append(H.upgrade(StringName("u%d" % i), null, 1.0, 3))
+	var pool := H.pool(ups)
+	var rm := _make_manager()
+	watch_signals(rm)
+	rm.start_run(pool, null, null, 8)
+	rm.grant(ups[0])
+	assert_eq(rm.suspend_run(), OK)
+	assert_signal_not_emitted(rm, "run_ended")
+	assert_eq(rm.state, RFRunManager.State.IDLE)
+	assert_true(rm.has_saved_run())
+	var run := rm.resume_run(pool)
+	assert_eq(run.get_stacks(ups[0]), 1)
