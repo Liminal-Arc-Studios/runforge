@@ -7,6 +7,7 @@ extends Control
 @export var pause_tree: bool = true
 @export var title_text: String = "LEVEL UP"
 
+var _paused_by_panel := false
 var _title := Label.new()
 var _cards := HBoxContainer.new()
 var _reroll := Button.new()
@@ -55,8 +56,9 @@ func _on_level_up(level: int, choices: Array[RFUpgradeDef]) -> void:
 	_title.text = "%s  %d" % [title_text, level]
 	_show_choices(choices)
 	visible = true
-	if pause_tree:
+	if pause_tree and not get_tree().paused:
 		get_tree().paused = true
+		_paused_by_panel = true
 
 
 func _show_choices(choices: Array[RFUpgradeDef]) -> void:
@@ -99,5 +101,7 @@ func _on_reroll() -> void:
 func _on_state_changed(state: RFRunManager.State) -> void:
 	if state != RFRunManager.State.DRAFTING:
 		visible = false
-		if pause_tree:
+		# Only undo a pause this panel made, so a game-over pause stays.
+		if _paused_by_panel:
 			get_tree().paused = false
+			_paused_by_panel = false
