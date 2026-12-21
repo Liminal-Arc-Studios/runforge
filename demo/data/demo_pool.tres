@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RFUpgradePool" format=3]
+
+[ext_resource type="Resource" path="res://demo/data/upgrades/snack.tres" id="1_mjwg7"]
+[ext_resource type="Resource" path="res://demo/data/rarity_table.tres" id="2_hu3o5"]
+[ext_resource type="Script" path="res://addons/runforge/resources/upgrade_pool.gd" id="3_x6xp4"]
+[ext_resource type="Script" path="res://addons/runforge/resources/upgrade_def.gd" id="4_oka6o"]
+[ext_resource type="Resource" path="res://demo/data/upgrades/swift_boots.tres" id="5_y2d36"]
+[ext_resource type="Resource" path="res://demo/data/upgrades/sharpened.tres" id="6_3eb8e"]
+[ext_resource type="Resource" path="res://demo/data/upgrades/quick_trigger.tres" id="7_ale42"]
+[ext_resource type="Resource" path="res://demo/data/upgrades/vitality.tres" id="8_tffyy"]
+[ext_resource type="Resource" path="res://demo/data/upgrades/magnet.tres" id="9_pkm67"]
+[ext_resource type="Resource" path="res://demo/data/upgrades/regeneration.tres" id="10_jb7bb"]
+[ext_resource type="Resource" path="res://demo/data/upgrades/velocity.tres" id="11_5s0dh"]
+[ext_resource type="Resource" path="res://demo/data/upgrades/multishot.tres" id="12_jdtqo"]
+[ext_resource type="Resource" path="res://demo/data/upgrades/glass_cannon.tres" id="13_w181y"]
+[ext_resource type="Resource" path="res://demo/data/upgrades/orbit_blade.tres" id="14_ynjrb"]
+[ext_resource type="Resource" path="res://demo/data/upgrades/orbit_speed.tres" id="15_88gmc"]
+[ext_resource type="Resource" path="res://demo/data/upgrades/fortress.tres" id="16_bbkwa"]
+[ext_resource type="Resource" path="res://demo/data/upgrades/overdrive.tres" id="17_u47rv"]
+
+[resource]
+script = ExtResource("3_x6xp4")
+upgrades = Array[ExtResource("4_oka6o")]([ExtResource("5_y2d36"), ExtResource("6_3eb8e"), ExtResource("7_ale42"), ExtResource("8_tffyy"), ExtResource("9_pkm67"), ExtResource("10_jb7bb"), ExtResource("11_5s0dh"), ExtResource("12_jdtqo"), ExtResource("13_w181y"), ExtResource("14_ynjrb"), ExtResource("15_88gmc"), ExtResource("16_bbkwa"), ExtResource("17_u47rv")])
+rarity_table = ExtResource("2_hu3o5")
+fallback_upgrade = ExtResource("1_mjwg7")

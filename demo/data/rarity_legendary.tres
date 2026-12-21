@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RFRarityDef" format=3]
+
+[ext_resource type="Script" path="res://addons/runforge/resources/rarity_def.gd" id="1_mkc1x"]
+
+[resource]
+script = ExtResource("1_mkc1x")
+id = &"legendary"
+display_name = "Legendary"
+color = Color(1, 0.69803923, 0.12156863, 1)
+weight = 3.0
+weight_growth_per_level = 0.1
+sort_order = 3

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="RFUpgradeDef" format=3]
+
+[ext_resource type="Script" path="res://addons/runforge/resources/upgrade_def.gd" id="1_pxyh8"]
+[ext_resource type="Script" path="res://addons/runforge/resources/stat_modifier.gd" id="2_rdy7y"]
+[ext_resource type="Resource" path="res://demo/data/rarity_uncommon.tres" id="3_b6pet"]
+
+[sub_resource type="Resource" id="Resource_jh88d"]
+script = ExtResource("2_rdy7y")
+stat = &"projectile_speed"
+op = 1
+value = 0.25
+
+[resource]
+script = ExtResource("1_pxyh8")
+id = &"velocity"
+display_name = "Velocity"
+description = "{mods}"
+rarity = ExtResource("3_b6pet")
+max_stacks = 3
+modifiers = Array[ExtResource("2_rdy7y")]([SubResource("Resource_jh88d")])

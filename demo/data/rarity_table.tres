@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RFRarityTable" format=3]
+
+[ext_resource type="Script" path="res://addons/runforge/resources/rarity_def.gd" id="1_dudhp"]
+[ext_resource type="Resource" path="res://demo/data/rarity_common.tres" id="2_eit8f"]
+[ext_resource type="Resource" path="res://demo/data/rarity_uncommon.tres" id="3_bf70n"]
+[ext_resource type="Resource" path="res://demo/data/rarity_rare.tres" id="4_1h5lq"]
+[ext_resource type="Resource" path="res://demo/data/rarity_legendary.tres" id="5_4444w"]
+[ext_resource type="Script" path="res://addons/runforge/resources/rarity_table.gd" id="6_vadgk"]
+
+[resource]
+script = ExtResource("6_vadgk")
+rarities = Array[ExtResource("1_dudhp")]([ExtResource("2_eit8f"), ExtResource("3_bf70n"), ExtResource("4_1h5lq"), ExtResource("5_4444w")])

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RFUpgradeDef" format=3]
+
+[ext_resource type="Script" path="res://demo/effects/heal_effect.gd" id="1_k8br6"]
+[ext_resource type="Script" path="res://addons/runforge/resources/upgrade_def.gd" id="2_8xeo7"]
+[ext_resource type="Script" path="res://addons/runforge/resources/stat_modifier.gd" id="3_4cnes"]
+
+[resource]
+script = ExtResource("2_8xeo7")
+id = &"snack"
+display_name = "Snack"
+description = "Heal 30 HP."
+max_stacks = 9999
+effect_script = ExtResource("1_k8br6")

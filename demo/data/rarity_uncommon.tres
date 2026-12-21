@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RFRarityDef" format=3]
+
+[ext_resource type="Script" path="res://addons/runforge/resources/rarity_def.gd" id="1_a3dl5"]
+
+[resource]
+script = ExtResource("1_a3dl5")
+id = &"uncommon"
+display_name = "Uncommon"
+color = Color(0.37254903, 0.827451, 0.37254903, 1)
+weight = 25.0
+weight_growth_per_level = 0.02
+sort_order = 1

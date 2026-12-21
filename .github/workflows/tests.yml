@@ -1,0 +1,23 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gut:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Godot 4.6
+        run: |
+          curl -sSL -o godot.zip https://github.com/godotengine/godot/releases/download/4.6-stable/Godot_v4.6-stable_linux.x86_64.zip
+          unzip -q godot.zip
+          mv Godot_v4.6-stable_linux.x86_64 godot
+      - name: Import project
+        run: ./godot --headless --import || true
+      - name: Run GUT
+        run: ./godot --headless -s addons/gut/gut_cmdln.gd
+      - name: Demo smoke test
+        run: timeout 120 ./godot --headless -s tools/smoke_demo.gd

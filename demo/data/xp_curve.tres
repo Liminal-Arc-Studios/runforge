@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="RFXpCurve" format=3]
+
+[ext_resource type="Script" path="res://addons/runforge/resources/xp_curve.gd" id="1_jh6s8"]
+
+[resource]
+script = ExtResource("1_jh6s8")
+base = 5.0
+exponent = 1.25

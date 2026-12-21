@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RFStatSchema" format=3]
+
+[ext_resource type="Script" path="res://addons/runforge/resources/stat_schema.gd" id="1_e270w"]
+
+[resource]
+script = ExtResource("1_e270w")
+base_values = Dictionary[StringName, float]({
+&"damage": 10.0,
+&"fire_rate": 2.0,
+&"max_hp": 100.0,
+&"move_speed": 220.0,
+&"orbit_speed": 3.0,
+&"pickup_radius": 70.0,
+&"projectile_count": 1.0,
+&"projectile_speed": 520.0,
+&"regen": 0.0
+})
+min_values = Dictionary[StringName, float]({
+&"fire_rate": 0.2,
+&"max_hp": 1.0,
+&"move_speed": 40.0
+})
+max_values = Dictionary[StringName, float]({
+&"fire_rate": 20.0,
+&"projectile_count": 8.0
+})

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="RFUpgradeDef" format=3]
+
+[ext_resource type="Script" path="res://addons/runforge/resources/upgrade_def.gd" id="1_4rdex"]
+[ext_resource type="Script" path="res://addons/runforge/resources/stat_modifier.gd" id="2_exmkw"]
+[ext_resource type="Resource" path="res://demo/data/rarity_common.tres" id="3_g37cq"]
+
+[sub_resource type="Resource" id="Resource_y2kfy"]
+script = ExtResource("2_exmkw")
+stat = &"move_speed"
+op = 1
+value = 0.1
+
+[resource]
+script = ExtResource("1_4rdex")
+id = &"swift_boots"
+display_name = "Swift Boots"
+description = "{mods}"
+rarity = ExtResource("3_g37cq")
+max_stacks = 5
+modifiers = Array[ExtResource("2_exmkw")]([SubResource("Resource_y2kfy")])

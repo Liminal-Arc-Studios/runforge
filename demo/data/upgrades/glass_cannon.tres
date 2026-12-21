@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RFUpgradeDef" format=3]
+
+[ext_resource type="Script" path="res://addons/runforge/resources/upgrade_def.gd" id="1_wukrv"]
+[ext_resource type="Script" path="res://addons/runforge/resources/stat_modifier.gd" id="2_6clkn"]
+[ext_resource type="Resource" path="res://demo/data/rarity_rare.tres" id="3_wntj2"]
+
+[sub_resource type="Resource" id="Resource_jcau5"]
+script = ExtResource("2_6clkn")
+stat = &"damage"
+op = 2
+value = 1.5
+
+[sub_resource type="Resource" id="Resource_gpg1x"]
+script = ExtResource("2_6clkn")
+stat = &"max_hp"
+op = 1
+value = -0.25
+
+[resource]
+script = ExtResource("1_wukrv")
+id = &"glass_cannon"
+display_name = "Glass Cannon"
+description = "{mods}. Cannot be taken with Fortress."
+rarity = ExtResource("3_wntj2")
+modifiers = Array[ExtResource("2_6clkn")]([SubResource("Resource_jcau5"), SubResource("Resource_gpg1x")])

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RFUpgradeDef" format=3]
+
+[ext_resource type="Script" path="res://demo/effects/orbit_blade_effect.gd" id="1_8ymob"]
+[ext_resource type="Script" path="res://addons/runforge/resources/upgrade_def.gd" id="2_41ibf"]
+[ext_resource type="Script" path="res://addons/runforge/resources/stat_modifier.gd" id="3_sa27p"]
+[ext_resource type="Resource" path="res://demo/data/rarity_rare.tres" id="4_ww2px"]
+
+[resource]
+script = ExtResource("2_41ibf")
+id = &"orbit_blade"
+display_name = "Orbit Blade"
+description = "A blade circles you and cuts enemies. Each level adds a blade."
+rarity = ExtResource("4_ww2px")
+tags = Array[StringName]([&"orbital"])
+max_stacks = 3
+effect_script = ExtResource("1_8ymob")

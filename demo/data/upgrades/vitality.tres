@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RFUpgradeDef" format=3]
+
+[ext_resource type="Script" path="res://addons/runforge/resources/upgrade_def.gd" id="1_hatxe"]
+[ext_resource type="Script" path="res://addons/runforge/resources/stat_modifier.gd" id="2_wqqnp"]
+[ext_resource type="Resource" path="res://demo/data/rarity_common.tres" id="3_ld4cs"]
+
+[sub_resource type="Resource" id="Resource_a7tvr"]
+script = ExtResource("2_wqqnp")
+stat = &"max_hp"
+value = 20.0
+
+[resource]
+script = ExtResource("1_hatxe")
+id = &"vitality"
+display_name = "Vitality"
+description = "{mods}"
+rarity = ExtResource("3_ld4cs")
+max_stacks = 5
+modifiers = Array[ExtResource("2_wqqnp")]([SubResource("Resource_a7tvr")])

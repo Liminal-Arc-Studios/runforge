@@ -1,0 +1,8 @@
+* text=auto eol=lf
+# Only the addon ships in the Asset Library download.
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.github export-ignore
+/tests export-ignore
+/addons/gut export-ignore
+/.gutconfig.json export-ignore

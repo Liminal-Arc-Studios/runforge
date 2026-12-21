@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RFUpgradeDef" format=3]
+
+[ext_resource type="Script" path="res://addons/runforge/resources/upgrade_def.gd" id="1_junrj"]
+[ext_resource type="Script" path="res://addons/runforge/resources/stat_modifier.gd" id="2_ln572"]
+[ext_resource type="Resource" path="res://demo/data/rarity_legendary.tres" id="3_yewhl"]
+[ext_resource type="Resource" path="res://demo/data/upgrades/quick_trigger.tres" id="4_d83a6"]
+
+[sub_resource type="Resource" id="Resource_i3ig1"]
+script = ExtResource("2_ln572")
+stat = &"fire_rate"
+op = 2
+value = 2.0
+
+[sub_resource type="Resource" id="Resource_svobx"]
+script = ExtResource("2_ln572")
+stat = &"damage"
+op = 2
+value = 1.25
+
+[resource]
+script = ExtResource("1_junrj")
+id = &"overdrive"
+display_name = "Overdrive"
+description = "{mods}. Needs Quick Trigger."
+rarity = ExtResource("3_yewhl")
+requires_all = Array[ExtResource("1_junrj")]([ExtResource("4_d83a6")])
+modifiers = Array[ExtResource("2_ln572")]([SubResource("Resource_i3ig1"), SubResource("Resource_svobx")])
