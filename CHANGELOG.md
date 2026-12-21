@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-21)
+
+- Level-up panel fills the screen reliably when added from code (anchors and offsets).
 
 - First version of the free core: upgrade Resources, rarity tiers with level growth, weighted seeded drafter,
   prerequisites, tags, exclusions and max stacks, stat modifiers (flat, percent, multiply, override),
