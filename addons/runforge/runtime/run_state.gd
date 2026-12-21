@@ -18,6 +18,8 @@ var stacks: Dictionary = {}     # StringName id -> int
 var banished: Dictionary = {}   # StringName id -> true
 var drafts_taken: int = 0
 var rerolls_left: int = 0
+## When false, upgrade effect scripts are not run (simulations and balancing tools).
+var run_effects: bool = true
 ## Free-form game data that is saved with the run (must be JSON-safe).
 var custom: Dictionary = {}
 
@@ -101,6 +103,8 @@ func apply_upgrade(upgrade: RFUpgradeDef) -> int:
 	var n := get_stacks(upgrade) + 1
 	stacks[upgrade.id] = n
 	_refresh_modifiers(upgrade)
+	if not run_effects:
+		return n
 	if n == 1:
 		var e := upgrade.create_effect()
 		if e:
