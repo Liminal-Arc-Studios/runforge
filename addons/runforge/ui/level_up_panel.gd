@@ -72,8 +72,16 @@ func _show_choices(choices: Array[RFUpgradeDef]) -> void:
 	_reroll.text = "Reroll (%d)" % left
 	_reroll.disabled = left <= 0
 	_reroll.visible = rm != null and rm.rerolls_per_run > 0
-	if _cards.get_child_count() > 0:
-		(_cards.get_child(0) as Control).grab_focus.call_deferred()
+	_focus_first_card.call_deferred()
+
+
+func _focus_first_card() -> void:
+	if not visible:
+		return
+	for c in _cards.get_children():
+		if c is Control and c.is_inside_tree() and not c.is_queued_for_deletion():
+			c.grab_focus()
+			return
 
 
 func _on_picked(upgrade: RFUpgradeDef) -> void:
