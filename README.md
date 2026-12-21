@@ -1,5 +1,7 @@
 # RunForge
 
+![RunForge level-up screen](media/screenshot_levelup.png)
+
 Level-up upgrades, rarity and weighted drafts, stat modifiers, run state and saves for **Godot 4.6+** roguelikes and survivor-likes. Pure GDScript, MIT licensed.
 
 You describe upgrades as Resources in the Inspector. RunForge decides what to offer, applies the stats, tracks the run, and saves it.

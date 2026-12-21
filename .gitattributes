@@ -6,3 +6,4 @@
 /tests export-ignore
 /addons/gut export-ignore
 /.gutconfig.json export-ignore
+/media export-ignore
