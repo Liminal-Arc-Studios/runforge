@@ -14,6 +14,11 @@ const ENEMY_RADIUS := 13.0
 const ORBIT_DISTANCE := 70.0
 const ORBIT_RADIUS := 10.0
 
+## Data used for new runs. Subclasses (like the Pro demo) swap these.
+var pool: RFUpgradePool = POOL
+var schema: RFStatSchema = SCHEMA
+var xp_curve: RFXpCurve = XP_CURVE
+
 var stats: RFStatBlock
 var player_pos := Vector2.ZERO
 var hp := 100.0
@@ -60,7 +65,7 @@ func _start() -> void:
 	player_pos = Vector2.ZERO
 	alive = true
 	_end_label.visible = false
-	var run := RunManager.start_run(POOL, SCHEMA, XP_CURVE, -1, self)
+	var run := _begin_run()
 	stats = run.stats
 	hp = stats.get_value(&"max_hp")
 	# Taking more max HP also heals that much.
@@ -68,6 +73,11 @@ func _start() -> void:
 		if stat == &"max_hp" and new > old:
 			hp += new - old
 		hp = minf(hp, stats.get_value(&"max_hp")))
+
+
+## Starts (or resumes) the run. Override to resume a saved run instead.
+func _begin_run() -> RFRunState:
+	return RunManager.start_run(pool, schema, xp_curve, -1, self)
 
 
 # --- Called by upgrade effects (run.context is this node) -------------------
