@@ -77,12 +77,29 @@ func choose(upgrade: RFUpgradeDef) -> bool:
 	var n := run.apply_upgrade(upgrade)
 	current_choices.clear()
 	upgrade_applied.emit(upgrade, n)
+	advance_draft()
+	return true
+
+
+## Closes the current offer without taking anything and opens the next queued one, if any.
+## choose() calls this; add-ons use it for skip-style actions.
+func advance_draft() -> void:
+	if state != State.DRAFTING:
+		return
+	current_choices.clear()
 	_pending_drafts -= 1
 	if _pending_drafts > 0:
 		_open_draft()
 	else:
 		_set_state(State.ACTIVE)
-	return true
+
+
+## Replaces the current offer with a fresh draft, without using a reroll.
+func redraw_choices() -> void:
+	if state != State.DRAFTING:
+		return
+	current_choices = drafter.draft(run)
+	choices_changed.emit(current_choices)
 
 
 ## Grants an upgrade outside a draft (chests, shops, starting kits).
@@ -97,8 +114,7 @@ func reroll() -> bool:
 	if state != State.DRAFTING or run.rerolls_left <= 0:
 		return false
 	run.rerolls_left -= 1
-	current_choices = drafter.draft(run)
-	choices_changed.emit(current_choices)
+	redraw_choices()
 	return true
 
 

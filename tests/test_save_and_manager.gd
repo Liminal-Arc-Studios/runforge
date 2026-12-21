@@ -150,3 +150,15 @@ func test_end_run_result() -> void:
 	assert_true(params[0]["won"])
 	assert_eq(params[0]["level"], 1)
 	assert_null(rm.run)
+
+
+func test_advance_draft_skips_without_taking() -> void:
+	var ups := []
+	for i in 5:
+		ups.append(H.upgrade(StringName("u%d" % i)))
+	var rm := _make_manager()
+	rm.start_run(H.pool(ups), null, null, 5)
+	rm.add_xp(100)
+	rm.advance_draft()
+	assert_eq(rm.state, RFRunManager.State.ACTIVE)
+	assert_true(rm.run.stacks.is_empty())

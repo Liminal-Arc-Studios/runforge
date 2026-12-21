@@ -65,11 +65,10 @@ func build_save_data() -> Dictionary:
 func save() -> Error:
 	var text := JSON.stringify(build_save_data(), "\t")
 	var tmp := path + ".tmp"
-	var f := FileAccess.open(tmp, FileAccess.WRITE)
-	if f == null:
-		return FileAccess.get_open_error()
-	f.store_string(text)
-	f.close()
+	var werr := _write_text(tmp, text)
+	if werr != OK:
+		return werr
+	_before_replace(path)
 	if FileAccess.file_exists(path):
 		DirAccess.remove_absolute(path)
 	var err := DirAccess.rename_absolute(tmp, path)
@@ -81,7 +80,7 @@ func save() -> Error:
 func load() -> Error:
 	if not FileAccess.file_exists(path):
 		return ERR_FILE_NOT_FOUND
-	var text := FileAccess.get_file_as_string(path)
+	var text := _read_text(path)
 	var json := JSON.new()
 	if json.parse(text) != OK or not json.data is Dictionary:
 		push_warning("RunForge: save file is not valid JSON (%s line %d): %s" % [json.get_error_message(), json.get_error_line(), path])
@@ -110,6 +109,26 @@ func apply_save_data(data: Dictionary) -> void:
 			cb.call(sections[k])
 		else:
 			_pending[key] = sections[k]
+
+
+## Writes the whole file. Override to change the storage (for example encryption).
+func _write_text(file_path: String, text: String) -> Error:
+	var f := FileAccess.open(file_path, FileAccess.WRITE)
+	if f == null:
+		return FileAccess.get_open_error()
+	f.store_string(text)
+	f.close()
+	return OK
+
+
+## Reads the whole file. Returns an empty string on failure.
+func _read_text(file_path: String) -> String:
+	return FileAccess.get_file_as_string(file_path)
+
+
+## Called right before the old save is replaced (for example to keep a backup).
+func _before_replace(_file_path: String) -> void:
+	pass
 
 
 ## Override (or replace this service) to upgrade old saves. Return the upgraded data.
